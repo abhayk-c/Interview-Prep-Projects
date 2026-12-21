@@ -9,7 +9,7 @@ public class LinkedListNode<T: Any>
 {
     var data: T
     var next: LinkedListNode<T>? = nil
-    var prev: LinkedListNode<T>? = nil
+    weak var prev: LinkedListNode<T>? = nil
     
     public init(data: T) {
         self.data = data
