@@ -6,22 +6,35 @@
 //
 
 class ClosestKSolver {
-    func binarySearchForIndexClosestToK(_ k: Int, _ arr: [Int], _ start: Int, _ end: Int) -> Int
-    {
-        if start > arr.count - 1 { return end }
-        if end < 0 { return start }
-        if start >= end { return start }
-        let mid = start + ((end - start) / 2)
-        if arr[mid] < k {
-            // move right
-            return binarySearchForIndexClosestToK(k, arr, mid+1, end)
-        } else if arr[mid] > k {
-            // move left
-            return binarySearchForIndexClosestToK(k, arr, start, mid-1)
-        } else {
-            // found target so just return
-            return mid
+    
+    /**
+     * This is a sliding window approach that takes O(N) time in the worst case and O(N) space in the worst
+     * case if K is equal to N.
+     *
+     * There is an algorithm that can improve the runtime to logN + K taking advantage of binary search.
+     */
+    func findClosestElements(_ arr: [Int], _ k: Int, _ x: Int) -> [Int] {
+            var leftIndex = 0
+            var rightIndex = k - 1
+            for seekIndex in k..<arr.count {
+                let left = arr[leftIndex]
+                let right = arr[rightIndex]
+                let current = arr[seekIndex]
+                if (abs(current - x) < abs(right - x)) || (abs(current - x) < abs(left - x)) {
+                    //slide the window
+                    leftIndex += 1
+                    rightIndex = seekIndex
+                } else if current == right && current == left {
+                    //For duplicates we need to keep sliding the window.
+                    leftIndex += 1
+                    rightIndex = seekIndex
+                }
+                else {
+                    break
+                }
+            }
+
+            return Array(arr[leftIndex...rightIndex])
         }
-    }
 }
 
